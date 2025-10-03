@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pobreza por Grupo de Edad</title>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        h2 {
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+        #chart_div {
+            width: 100%;
+            height: 450px;
+        }
+        .description {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #4285f4;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Visualización de la Pobreza en México</h1>
+        <h2>Pobreza por Grupo de Edad (2008-2018)</h2>
+        <div id="chart_div"></div>
+        <div class="description">
+            <strong>Descripción:</strong> Muestra el porcentaje de población en situación de pobreza y pobreza extrema a lo largo de los años, destacando la disminución en ambos indicadores según grupos de edad.
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        google.charts.load('current', {'packages':['corechart', 'bar']});
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            var data = google.visualization.arrayToDataTable([
+                ['Grupo de Edad', '2008 (%)', '2018 (%)'],
+                ['Menores de 18 años', 51.3, 49.6],
+                ['Adultos (18-64)', 42.4, 40.1],
+                ['Adultos mayores (65+)', 44.5, 41.1]
+            ]);
+
+            var options = {
+                title: 'Pobreza por Grupo de Edad (2008-2018)',
+                chartArea: {
+                    width: '60%',
+                    height: '70%'
+                },
+                colors: ['#4285f4', '#ea4335'],
+                hAxis: {
+                    title: 'Grupo de Edad',
+                    minValue: 0,
+                    textStyle: {
+                        fontSize: 12
+                    }
+                },
+                vAxis: {
+                    title: 'Porcentaje (%)',
+                    minValue: 0,
+                    maxValue: 60,
+                    gridlines: {
+                        color: '#e0e0e0'
+                    },
+                    textStyle: {
+                        fontSize: 12
+                    }
+                },
+                legend: {
+                    position: 'right',
+                    textStyle: {
+                        fontSize: 12
+                    }
+                },
+                bar: {
+                    groupWidth: '75%'
+                },
+                backgroundColor: '#ffffff',
+                animation: {
+                    startup: true,
+                    duration: 1000,
+                    easing: 'out'
+                }
+            };
+
+            var chart = new google.visualization.ColumnChart(document.getElementById('chart_div'));
+            chart.draw(data, options);
+        }
+
+        // Redibuja la gráfica cuando se redimensiona la ventana
+        window.addEventListener('resize', function() {
+            drawChart();
+        });
+    </script>
+</body>
+</html>
